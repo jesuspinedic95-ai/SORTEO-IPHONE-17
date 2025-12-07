@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificación de Boleto</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #2196F3;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    #resultado {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <h2>Verificar boleto</h2>
+  <p>Ingresa el código de tu boleto:</p>
+
+  <input type="text" id="codigo" placeholder="Código del boleto">
+  <button onclick="verificar()">Verificar</button>
+
+  <div id="resultado"></div>
+
+  <script>
+    async function verificar() {
+      const codigo = document.getElementById("codigo").value.trim();
+      if (!codigo) return;
+
+      const url = TU_WEBAPP_URL_AQUI?codigo=${codigo};
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.encontrado) {
+          document.getElementById("resultado").innerText = "❌ Código no válido";
+          return;
+        }
+
+        if (data.canjeado) {
+          document.getElementById("resultado").innerText = "⚠️ Este boleto ya fue canjeado";
+          return;
+        }
+
+        document.getElementById("resultado").innerText = "🎉 Premio: " + data.premio;
+
+      } catch (e) {
+        document.getElementById("resultado").innerText = "Error al conectar con el servidor";
+      }
+    }
+  </script>
+</body>
+</html>
